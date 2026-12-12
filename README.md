@@ -1,37 +1,25 @@
 # InoculAI
 
-InoculAI is a defensive cybersecurity project that helps people notice
-social-engineering signals and practise verifying requests independently.
+InoculAI is a synthetic-only, defensive cybersecurity workspace for detecting
+scams and prompt injection, understanding scam campaigns, and training people
+to resist social-engineering tactics.
 
-**[Open the public Decision Lab](https://areebaaazam.github.io/InoculAI/)**
+## About
 
-## Public Decision Lab
+The application runs through one FastAPI server and provides:
 
-The public website is a self-contained, browser-only rehearsal. Work through
-three fictional case summaries: an unexpected account notice, a changed
-supplier payment, and a document permissions request. Each choice explains
-what makes a verification step stronger or weaker. The site takes no
-messages from visitors, makes no model calls, and does not run the FastAPI
-backend. Reset clears the current rehearsal, and reloading starts fresh.
+- **SENTINEL**, a conservative scam and prompt-injection classifier.
+- Scam DNA extraction, tactic chains, inert indicators of compromise, and
+  campaign grouping.
+- A bounded fictional victim conversation for safe inbound-message rehearsal.
+- **TRAIN ME**, an opt-in simulator that teaches independent verification and
+  produces an immunity report based only on observed tactics.
+- Scripted rehearsal mode for offline demos and live Featherless mode with
+  strict JSON validation, caching, review states, and safety guards.
 
-## Local application
-
-The repository also contains a separate FastAPI application for synthetic,
-defensive evaluation. This breakdown describes the code in the repository;
-only the static rehearsal runs on GitHub Pages.
-
-| Layer | Implementation | Role |
-| --- | --- | --- |
-| Public rehearsal | HTML, CSS, JavaScript on GitHub Pages | Three guided cases, immediate rationale and in-page progress. No application data is sent. |
-| Local service | FastAPI, Uvicorn and Pydantic | Serves the local interface and validates structured requests and responses. |
-| SENTINEL | Conservative classifier | Flags possible scam or prompt-injection signals in synthetic inputs for review rather than treating a verdict as proof. |
-| Signal review | Extractor and campaign grouping | Organises fictional observations and related cases for defensive review. |
-| Training and feedback | Bounded rehearsal, validation and scoring | Practises independent verification and reports the tactics observed in the rehearsal. |
-| Storage and inference | SQLite, scripted mode, optional Featherless integration | Scripted evaluation is local and the default. Configured live mode sends model requests to Featherless. |
-
-The project does not send messages to people, open links from messages,
-handle real credentials, or perform transactions. Use fictional data for
-the local application as well as for the public rehearsal.
+InoculAI never contacts real scammers, sends messages, opens links, performs
+transactions, or handles real credentials. All demos and conversations are
+fictional and synthetic.
 
 ## Built With
 
@@ -83,10 +71,7 @@ python sentinel.py --demo
 python eval_harness.py docs/fixtures/eval_smoke.csv --cache-only
 ```
 
-## Copyright and reuse
+## License
 
-© 2026 Areeba Azam. All rights reserved for the portions she owns. No
-open-source license is granted. Outside what applicable law or GitHub’s
-Terms allow, obtain written permission before copying, modifying,
-redistributing, or otherwise reusing those materials. Third-party materials
-retain their existing terms.
+No license has been declared for this repository yet. Until a license file is
+added, the project should be treated as all rights reserved.
